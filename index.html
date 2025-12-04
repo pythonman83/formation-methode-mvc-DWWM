@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formation MVC en PHP PDO - FIF3">
+    <meta name="author" content="Jean-Claude Lugo, formateur chez MODE 83, centre de formation du numérique et des inovations, Draguignan, France">
+    <meta name="keywords" content="MVC, PHP, PDO, Formation, FIF3">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#2563eb">
+
+    
+    
+    <title>Formation MVC en PHP PDO - FIF3</title>
+
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #06b6d4;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --code-bg: #1e293b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+/* ============================================
+   🌈 SCROLLBAR FULL CHROME — 100% FONCTIONNEL
+============================================ */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 14px !important;
+    height: 14px !important;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+    background: #111 !important;
+    border-radius: 10px !important;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+    border-radius: 12px !important;
+    border: 3px solid #111 !important;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed,
+        #f093fb,
+        #f5576c,
+        #4facfe,
+        #00f2fe
+    ) !important;
+
+    background-size: 300% 300% !important;
+    animation: scrollAnim 5s ease infinite !important;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+    background-size: 400% 400% !important;
+}
+
+/* Animation */
+@keyframes scrollAnim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* RÈGLES DE BASE POUR LA RESPONSIVITÉ */
+        img,
+        video,
+        iframe {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            max-width: 100%;
+            margin-bottom: 1rem;
+            background-color: transparent;
+        }
+
+        /* Empêcher le débordement horizontal */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Conteneurs flexibles */
+        .container {
+            max-width: 100%;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            color: var(--dark-color);
+            /* Dégradé éblouissant avec animation */
+            background: linear-gradient(
+                -45deg,
+                #e0f2fe,  /* bleu ciel clair */
+                #fce7f3,  /* rose clair */
+                #ddd6fe,  /* violet clair */
+                #fef3c7,  /* jaune clair */
+                #d1fae5   /* vert menthe clair */
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            scroll-behavior: smooth;
+        }
+
+        /* Animation du dégradé de fond */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: var(--gradient-1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            /* FORCER LE STICKY SUR TOUS LES ÉCRANS */
+            position: -webkit-sticky !important; /* Safari */
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1030 !important;
+            width: 100% !important;
+        }
+
+        /* S'assurer que le sticky fonctionne même en scroll */
+        .sticky-top {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1030 !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* Bouton menu hamburger mobile */
+        .navbar-toggler {
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 0.5rem;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.3);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-1);
+            color: white;
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Sommaire */
+        .sommaire-section {
+            background: var(--light-color);
+            padding: 3rem 0;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .sommaire-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .sommaire-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .sommaire-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            display: block;
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0;
+            border-left: 4px solid var(--primary-color);
+            background: var(--light-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sommaire-link:hover {
+            background: var(--primary-color);
+            color: white;
+            padding-left: 1.5rem;
+        }
+
+        /* Sections de cours */
+        .course-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .subsection-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards d'information */
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .info-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Blocs de code */
+        .code-block {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre;
+        }
+
+        /* Bouton copier pour les blocs de code */
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .copy-btn i {
+            margin-right: 5px;
+        }
+
+        /* Exercices */
+        .exercise-card {
+            background: linear-gradient(135deg, #f093fb20 0%, #f5576c20 100%);
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .exercise-card h4 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-option {
+            background: var(--light-color);
+            padding: 1rem 1.5rem;
+            margin: 0.8rem 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #e0e7ff;
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .quiz-option.incorrect {
+            background: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .quiz-result {
+            background: var(--info-color);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        /* Boutons */
+        .btn-custom {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .btn-secondary-custom {
+            background: var(--secondary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gradient-1);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .scroll-top-btn.visible {
+            display: flex;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        /* ============================================
+           🎨 MEDIA QUERIES COMPLÈTES - RESPONSIVE 100%
+        ============================================ */
+
+        /* ===== RÈGLE GLOBALE STICKY NAVBAR - TOUS ÉCRANS ===== */
+        @media (min-width: 1px) {
+            .navbar-custom,
+            .navbar.sticky-top,
+            nav.sticky-top {
+                position: -webkit-sticky !important;
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 1030 !important;
+                left: 0 !important;
+                right: 0 !important;
+            }
+        }
+
+        /* ===== TRÈS PETITS ÉCRANS (< 375px) ===== */
+        @media (max-width: 374px) {
+            body {
+                font-size: 14px;
+            }
+
+            .hero-section {
+                padding: 60px 0 40px;
+            }
+
+            .hero-section h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-section p {
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.8rem;
+                margin: 0.3rem;
+            }
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .subsection-title {
+                font-size: 1.2rem;
+            }
+
+            .info-card,
+            .exercise-card,
+            .quiz-container {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+
+            .code-block {
+                font-size: 0.7rem;
+                padding: 1rem;
+                overflow-x: auto;
+            }
+
+            .copy-btn {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+
+            .sommaire-card {
+                padding: 1rem;
+            }
+
+            .sommaire-link {
+                font-size: 0.85rem;
+                padding: 0.6rem 0.8rem;
+            }
+
+            .quiz-question {
+                font-size: 1rem;
+            }
+
+            .quiz-option {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                font-size: 0.85rem;
+                padding: 0.5rem 1rem;
+            }
+
+            .course-section {
+                padding: 2rem 0;
+            }
+
+            .container {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+
+            .scroll-top-btn {
+                width: 40px;
+                height: 40px;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .scroll-top-btn i {
+                font-size: 1rem;
+            }
+        }
+
+        /* ===== PETITS MOBILES (375px - 575px) ===== */
+        @media (min-width: 375px) and (max-width: 575px) {
+            body {
+                font-size: 15px;
+            }
+
+            .hero-section {
+                padding: 70px 0 50px;
+            }
+
+            .hero-section h1 {
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+                margin: 0.3rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .subsection-title {
+                font-size: 1.3rem;
+            }
+
+            .info-card,
+            .exercise-card,
+            .quiz-container {
+                padding: 1.3rem;
+                margin: 1rem 0;
+            }
+
+            .code-block {
+                font-size: 0.75rem;
+                padding: 1.2rem;
+                overflow-x: auto;
+            }
+
+            .copy-btn {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+
+            .sommaire-card {
+                padding: 1.3rem;
+            }
+
+            .sommaire-link {
+                font-size: 0.9rem;
+                padding: 0.7rem 0.9rem;
+            }
+
+            .quiz-question {
+                font-size: 1.05rem;
+            }
+
+            .quiz-option {
+                padding: 0.9rem 1.2rem;
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+
+            .course-section {
+                padding: 2.5rem 0;
+            }
+
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            .scroll-top-btn {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* ===== MOBILES STANDARDS (576px - 767px) ===== */
+        @media (min-width: 576px) and (max-width: 767px) {
+            .hero-section {
+                padding: 80px 0 60px;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-badge {
+                font-size: 0.85rem;
+                padding: 0.45rem 1.2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .subsection-title {
+                font-size: 1.4rem;
+            }
+
+            .info-card,
+            .exercise-card,
+            .quiz-container {
+                padding: 1.5rem;
+            }
+
+            .code-block {
+                font-size: 0.8rem;
+                padding: 1.3rem;
+            }
+
+            .copy-btn {
+                font-size: 0.8rem;
+                padding: 6px 10px;
+            }
+
+            .sommaire-card {
+                padding: 1.5rem;
+            }
+
+            .quiz-question {
+                font-size: 1.1rem;
+            }
+
+            .quiz-option {
+                padding: 0.95rem 1.3rem;
+            }
+
+            .course-section {
+                padding: 3rem 0;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== TABLETTES PORTRAIT (768px - 991px) ===== */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .hero-section {
+                padding: 90px 0 70px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero-section p {
+                font-size: 1.15rem;
+            }
+
+            .hero-badge {
+                font-size: 0.9rem;
+                padding: 0.5rem 1.3rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .subsection-title {
+                font-size: 1.6rem;
+            }
+
+            .info-card,
+            .exercise-card,
+            .quiz-container {
+                padding: 1.8rem;
+            }
+
+            .code-block {
+                font-size: 0.85rem;
+                padding: 1.4rem;
+            }
+
+            .sommaire-card {
+                padding: 1.8rem;
+            }
+
+            .quiz-question {
+                font-size: 1.15rem;
+            }
+
+            .quiz-option {
+                padding: 1rem 1.4rem;
+            }
+
+            .course-section {
+                padding: 3.5rem 0;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== TABLETTES PAYSAGE ET PETITS DESKTOPS (992px - 1199px) ===== */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .hero-section h1 {
+                font-size: 2.7rem;
+            }
+
+            .hero-section p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.3rem;
+            }
+
+            .subsection-title {
+                font-size: 1.7rem;
+            }
+
+            .code-block {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== CORRECTIONS SPÉCIFIQUES POUR MOBILES ===== */
+        @media (max-width: 767px) {
+            /* FORCER LE STICKY DE LA NAVBAR SUR MOBILE */
+            .navbar-custom,
+            .sticky-top {
+                position: -webkit-sticky !important;
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 1030 !important;
+            }
+
+            /* Navbar responsive */
+            .navbar-collapse {
+                background: rgba(102, 126, 234, 0.95);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+            }
+
+            .nav-link {
+                padding: 0.5rem 0;
+                margin: 0.3rem 0;
+            }
+
+            /* Tables responsives */
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Code blocks */
+            .code-block pre {
+                white-space: pre;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Quiz options */
+            .quiz-option:hover {
+                transform: translateX(5px);
+            }
+
+            /* Footer */
+            .footer {
+                font-size: 0.9rem;
+                padding: 1.5rem 0;
+            }
+
+            .footer p {
+                font-size: 0.85rem !important;
+            }
+
+            /* Sommaire en colonne unique sur mobile */
+            .sommaire-section .col-md-6 {
+                margin-bottom: 1rem;
+            }
+
+            /* Espacement réduit sur mobile */
+            .sommaire-section {
+                padding: 2rem 0;
+            }
+
+            /* Boutons du quiz */
+            .btn-lg {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+
+            /* Images responsives */
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* Empêcher le débordement horizontal */
+            body {
+                overflow-x: hidden;
+            }
+
+            .container {
+                overflow-x: hidden;
+            }
+        }
+
+        /* ===== OPTIMISATIONS POUR TRÈS PETITS ÉCRANS ===== */
+        @media (max-width: 374px) {
+            /* Cacher certaines icônes pour gagner de l'espace */
+            .hero-badge i,
+            .sommaire-link i {
+                display: none;
+            }
+
+            /* Réduire les marges */
+            h1, h2, h3, h4, h5, h6 {
+                margin-bottom: 0.8rem;
+            }
+
+            /* Footer compact */
+            .footer {
+                padding: 1rem 0;
+            }
+
+            .footer br {
+                display: none;
+            }
+
+            .footer p {
+                margin-bottom: 0.5rem !important;
+            }
+
+            /* Quiz result compact */
+            .quiz-result {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            /* Section padding minimal */
+            .sommaire-section {
+                padding: 1.5rem 0;
+            }
+        }
+
+        /* ===== AMÉLIORATION DES PERFORMANCES D'ANIMATION SUR MOBILE ===== */
+        @media (max-width: 767px) {
+            /* Désactiver certaines animations lourdes sur mobile */
+            .info-card:hover,
+            .sommaire-card:hover {
+                transform: none;
+            }
+
+            /* Animation simple pour le scroll to top */
+            .scroll-top-btn:hover {
+                transform: scale(1.05);
+            }
+        }
+
+        /* ===== ORIENTATION PAYSAGE SUR MOBILE ===== */
+        @media (max-width: 767px) and (orientation: landscape) {
+            .hero-section {
+                padding: 50px 0 40px;
+            }
+
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-section p {
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+
+            .course-section {
+                padding: 2rem 0;
+            }
+        }
+
+        /* ===== ACCESSIBILITÉ - ZOOM NAVIGATEUR ===== */
+        @media (max-width: 1200px) {
+            /* S'assurer que le contenu reste lisible même avec zoom */
+            html {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+        }
+
+        /* Highlights pour le code */
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .variable { color: #8be9fd; }
+        .number { color: #bd93f9; }
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-code"></i> Formation MVC PHP PDO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Bouton de navigation sur petits écrans">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#sommaire">Sommaire</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#mvc-intro">Introduction MVC</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#structure">Structure</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#implementation">Implémentation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#exercices">Exercices</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section">
+        <div class="container">
+            <h1><i class="fas fa-laptop-code"></i> Formation MVC en PHP PDO</h1>
+            <p>Maîtrisez l'architecture Model-View-Controller pour créer des applications web professionnelles</p>
+            <div>
+                <span class="hero-badge"><i class="fas fa-clock"></i> 1 journée</span>
+                <span class="hero-badge"><i class="fas fa-code"></i> PHP PDO</span>
+                <span class="hero-badge"><i class="fas fa-layer-group"></i> Architecture MVC</span>
+                <span class="hero-badge"><i class="fas fa-star"></i> Niveau intermédiaire</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOMMAIRE ===== -->
+    <section id="sommaire" class="sommaire-section">
+        <div class="container">
+            <h2 class="section-title text-center"><i class="fas fa-list"></i> Sommaire de la formation</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="sommaire-card">
+                        <h4><i class="fas fa-book-open text-primary"></i> Partie théorique</h4>
+                        <a href="#mvc-intro" class="sommaire-link">1. Introduction au MVC</a>
+                        <a href="#structure" class="sommaire-link">2. Structure du projet</a>
+                        <a href="#database" class="sommaire-link">3. Connexion à la base de données</a>
+                        <a href="#model" class="sommaire-link">4. Le Model</a>
+                        <a href="#view" class="sommaire-link">5. La View</a>
+                        <a href="#controller" class="sommaire-link">6. Le Controller</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="sommaire-card">
+                        <h4><i class="fas fa-code text-success"></i> Partie pratique</h4>
+                        <a href="#implementation" class="sommaire-link">7. Implémentation complète</a>
+                        <a href="#routing" class="sommaire-link">8. Système de routing</a>
+                         <a href="#quiz" class="sommaire-link">9. Quiz d'évaluation</a>
+                        <a href="#exercices" class="sommaire-link">10. Exercices pratiques</a>
+                        <a href="#ressources" class="sommaire-link">11. Ressources et conseils</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 1: INTRODUCTION AU MVC ===== -->
+    <section id="mvc-intro" class="course-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 1. Introduction au MVC</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-question-circle text-info"></i> Qu'est-ce que le MVC ?</h4>
+                <p>
+                    Le <strong>MVC (Model-View-Controller)</strong> est un pattern architectural qui sépare une application en trois composants principaux :
+                </p>
+                <ul style="line-height: 2;">
+                    <li><strong>Model (Modèle)</strong> : Gère les données et la logique métier</li>
+                    <li><strong>View (Vue)</strong> : Gère l'affichage et l'interface utilisateur</li>
+                    <li><strong>Controller (Contrôleur)</strong> : Fait le lien entre le Model et la View</li>
+                </ul>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <h4><i class="fas fa-database text-primary"></i> Model</h4>
+                        <p>Représente les données et les règles métier de l'application.</p>
+                        <ul>
+                            <li>Accès aux données</li>
+                            <li>Validation</li>
+                            <li>Logique métier</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <h4><i class="fas fa-eye text-success"></i> View</h4>
+                        <p>Présente les données à l'utilisateur sous forme visuelle.</p>
+                        <ul>
+                            <li>Templates HTML</li>
+                            <li>Affichage des données</li>
+                            <li>Interface utilisateur</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <h4><i class="fas fa-cogs text-warning"></i> Controller</h4>
+                        <p>Orchestre les interactions entre Model et View.</p>
+                        <ul>
+                            <li>Traitement des requêtes</li>
+                            <li>Logique de contrôle</li>
+                            <li>Coordination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-check-circle text-success"></i> Avantages du MVC</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul style="line-height: 2;">
+                            <li>✅ Séparation des responsabilités</li>
+                            <li>✅ Code plus maintenable</li>
+                            <li>✅ Facilite le travail en équipe</li>
+                            <li>✅ Réutilisabilité du code</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul style="line-height: 2;">
+                            <li>✅ Tests plus faciles</li>
+                            <li>✅ Évolution simplifiée</li>
+                            <li>✅ Code plus organisé</li>
+                            <li>✅ Meilleure scalabilité</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 2: STRUCTURE DU PROJET ===== -->
+    <section id="structure" class="course-section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-folder-tree"></i> 2. Structure du projet</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-folder-open text-warning"></i> Organisation des fichiers</h4>
+                <p>Voici une structure de projet MVC recommandée :</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+mon-projet-mvc/
+│
+├── config/
+│   └── database.php          # Configuration de la base de données
+│
+├── models/
+│   └── UserModel.php         # Modèles de données
+│
+├── views/
+│   ├── users/
+│   │   ├── list.php         # Vue liste des utilisateurs
+│   │   ├── create.php       # Vue création utilisateur
+│   │   └── edit.php         # Vue édition utilisateur
+│   └── layout/
+│       ├── header.php       # En-tête commun
+│       └── footer.php       # Pied de page commun
+│
+├── controllers/
+│   └── UserController.php   # Contrôleurs
+│
+├── public/
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│   └── index.php           # Point d'entrée
+│
+└── .htaccess               # Réécriture d'URL</pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-file-code text-primary"></i> Fichier .htaccess</h4>
+                <p>Pour rediriger toutes les requêtes vers index.php :</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3: CONNEXION À LA BASE DE DONNÉES ===== -->
+    <section id="database" class="course-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-database"></i> 3. Connexion à la base de données</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-link text-info"></i> Configuration PDO</h4>
+                <p>Créons un fichier de configuration pour la connexion à la base de données avec PDO.</p>
+                <p><strong>Fichier : config/database.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span>
+<span class="comment">// Configuration de la base de données</span>
+<span class="keyword">class</span> <span class="function">Database</span> {
+    <span class="keyword">private</span> <span class="variable">$host</span> = <span class="string">"localhost"</span>;
+    <span class="keyword">private</span> <span class="variable">$db_name</span> = <span class="string">"mon_app"</span>;
+    <span class="keyword">private</span> <span class="variable">$username</span> = <span class="string">"root"</span>;
+    <span class="keyword">private</span> <span class="variable">$password</span> = <span class="string">""</span>;
+    <span class="keyword">private</span> <span class="variable">$conn</span>;
+
+    <span class="comment">// Méthode pour obtenir la connexion</span>
+    <span class="keyword">public function</span> <span class="function">getConnection</span>() {
+        <span class="variable">$this</span>-><span class="variable">conn</span> = <span class="keyword">null</span>;
+
+        <span class="keyword">try</span> {
+            <span class="variable">$this</span>-><span class="variable">conn</span> = <span class="keyword">new</span> <span class="function">PDO</span>(
+                <span class="string">"mysql:host="</span> . <span class="variable">$this</span>-><span class="variable">host</span> . <span class="string">";dbname="</span> . <span class="variable">$this</span>-><span class="variable">db_name</span>,
+                <span class="variable">$this</span>-><span class="variable">username</span>,
+                <span class="variable">$this</span>-><span class="variable">password</span>
+            );
+            
+            <span class="comment">// Configuration PDO</span>
+            <span class="variable">$this</span>-><span class="variable">conn</span>->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            <span class="variable">$this</span>-><span class="variable">conn</span>->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+            <span class="variable">$this</span>-><span class="variable">conn</span>->exec(<span class="string">"set names utf8"</span>);
+            
+        } <span class="keyword">catch</span>(PDOException <span class="variable">$e</span>) {
+            <span class="keyword">echo</span> <span class="string">"Erreur de connexion : "</span> . <span class="variable">$e</span>->getMessage();
+        }
+
+        <span class="keyword">return</span> <span class="variable">$this</span>-><span class="variable">conn</span>;
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-shield-alt text-success"></i> Options PDO importantes</h4>
+                <ul style="line-height: 2;">
+                    <li><strong>ATTR_ERRMODE</strong> : Définit le mode de gestion des erreurs</li>
+                    <li><strong>ATTR_DEFAULT_FETCH_MODE</strong> : Mode de récupération par défaut</li>
+                    <li><strong>exec("set names utf8")</strong> : Encodage UTF-8</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 4: LE MODEL ===== -->
+    <section id="model" class="course-section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-cube"></i> 4. Le Model (Modèle)</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle text-primary"></i> Rôle du Model</h4>
+                <p>
+                    Le Model représente la couche de données de l'application. Il est responsable de :
+                </p>
+                <ul style="line-height: 2;">
+                    <li>Interagir avec la base de données</li>
+                    <li>Définir la structure des données</li>
+                    <li>Appliquer les règles métier</li>
+                    <li>Valider les données</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-code text-success"></i> Exemple de Model</h4>
+                <p><strong>Fichier : models/UserModel.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span>
+<span class="keyword">require_once</span> <span class="string">'config/database.php'</span>;
+
+<span class="keyword">class</span> <span class="function">UserModel</span> {
+    <span class="keyword">private</span> <span class="variable">$conn</span>;
+    <span class="keyword">private</span> <span class="variable">$table</span> = <span class="string">"users"</span>;
+
+    <span class="comment">// Propriétés de l'utilisateur</span>
+    <span class="keyword">public</span> <span class="variable">$id</span>;
+    <span class="keyword">public</span> <span class="variable">$name</span>;
+    <span class="keyword">public</span> <span class="variable">$email</span>;
+    <span class="keyword">public</span> <span class="variable">$created_at</span>;
+
+    <span class="comment">// Constructeur avec connexion à la base de données</span>
+    <span class="keyword">public function</span> <span class="function">__construct</span>() {
+        <span class="variable">$database</span> = <span class="keyword">new</span> <span class="function">Database</span>();
+        <span class="variable">$this</span>-><span class="variable">conn</span> = <span class="variable">$database</span>->getConnection();
+    }
+
+    <span class="comment">// Lire tous les utilisateurs</span>
+    <span class="keyword">public function</span> <span class="function">readAll</span>() {
+        <span class="variable">$query</span> = <span class="string">"SELECT * FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" ORDER BY created_at DESC"</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        <span class="variable">$stmt</span>->execute();
+        <span class="keyword">return</span> <span class="variable">$stmt</span>;
+    }
+
+    <span class="comment">// Lire un utilisateur par ID</span>
+    <span class="keyword">public function</span> <span class="function">readOne</span>() {
+        <span class="variable">$query</span> = <span class="string">"SELECT * FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" WHERE id = :id"</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':id'</span>, <span class="variable">$this</span>-><span class="variable">id</span>);
+        <span class="variable">$stmt</span>->execute();
+        
+        <span class="variable">$row</span> = <span class="variable">$stmt</span>->fetch();
+        
+        <span class="keyword">if</span>(<span class="variable">$row</span>) {
+            <span class="variable">$this</span>-><span class="variable">name</span> = <span class="variable">$row</span>[<span class="string">'name'</span>];
+            <span class="variable">$this</span>-><span class="variable">email</span> = <span class="variable">$row</span>[<span class="string">'email'</span>];
+            <span class="variable">$this</span>-><span class="variable">created_at</span> = <span class="variable">$row</span>[<span class="string">'created_at'</span>];
+        }
+    }
+
+    <span class="comment">// Créer un utilisateur</span>
+    <span class="keyword">public function</span> <span class="function">create</span>() {
+        <span class="variable">$query</span> = <span class="string">"INSERT INTO "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" 
+                  SET name = :name, email = :email"</span>;
+        
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="comment">// Nettoyer les données</span>
+        <span class="variable">$this</span>-><span class="variable">name</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">name</span>));
+        <span class="variable">$this</span>-><span class="variable">email</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">email</span>));
+        
+        <span class="comment">// Lier les paramètres</span>
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':name'</span>, <span class="variable">$this</span>-><span class="variable">name</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':email'</span>, <span class="variable">$this</span>-><span class="variable">email</span>);
+        
+        <span class="keyword">if</span>(<span class="variable">$stmt</span>->execute()) {
+            <span class="keyword">return</span> <span class="keyword">true</span>;
+        }
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="comment">// Mettre à jour un utilisateur</span>
+    <span class="keyword">public function</span> <span class="function">update</span>() {
+        <span class="variable">$query</span> = <span class="string">"UPDATE "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" 
+                  SET name = :name, email = :email 
+                  WHERE id = :id"</span>;
+        
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="variable">$this</span>-><span class="variable">name</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">name</span>));
+        <span class="variable">$this</span>-><span class="variable">email</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">email</span>));
+        <span class="variable">$this</span>-><span class="variable">id</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">id</span>));
+        
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':name'</span>, <span class="variable">$this</span>-><span class="variable">name</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':email'</span>, <span class="variable">$this</span>-><span class="variable">email</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':id'</span>, <span class="variable">$this</span>-><span class="variable">id</span>);
+        
+        <span class="keyword">if</span>(<span class="variable">$stmt</span>->execute()) {
+            <span class="keyword">return</span> <span class="keyword">true</span>;
+        }
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="comment">// Supprimer un utilisateur</span>
+    <span class="keyword">public function</span> <span class="function">delete</span>() {
+        <span class="variable">$query</span> = <span class="string">"DELETE FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" WHERE id = :id"</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="variable">$this</span>-><span class="variable">id</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">id</span>));
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':id'</span>, <span class="variable">$this</span>-><span class="variable">id</span>);
+        
+        <span class="keyword">if</span>(<span class="variable">$stmt</span>->execute()) {
+            <span class="keyword">return</span> <span class="keyword">true</span>;
+        }
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-lightbulb text-warning"></i> Bonnes pratiques</h4>
+                <ul style="line-height: 2;">
+                    <li>✅ Utiliser des requêtes préparées (sécurité contre les injections SQL)</li>
+                    <li>✅ Nettoyer les données avec htmlspecialchars() et strip_tags()</li>
+                    <li>✅ Une classe Model par table de la base de données</li>
+                    <li>✅ Respecter le principe de responsabilité unique</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 5: LA VIEW ===== -->
+    <section id="view" class="course-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-tv"></i> 5. La View (Vue)</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle text-primary"></i> Rôle de la View</h4>
+                <p>
+                    La View est responsable de la présentation des données. Elle contient uniquement du code HTML/CSS/JavaScript et un minimum de PHP pour l'affichage.
+                </p>
+                <ul style="line-height: 2;">
+                    <li>Affichage des données reçues du Controller</li>
+                    <li>Templates HTML réutilisables</li>
+                    <li>Aucune logique métier</li>
+                    <li>Aucun accès direct à la base de données</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title"><i class="fas fa-file-code"></i> Exemple de Views</h3>
+
+            <div class="info-card">
+                <h4>📄 Header commun</h4>
+                <p><strong>Fichier : views/layout/header.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;!DOCTYPE html&gt;</span>
+<span class="keyword">&lt;html</span> lang=<span class="string">"fr"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;head&gt;</span>
+    <span class="keyword">&lt;meta</span> charset=<span class="string">"UTF-8"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;meta</span> name=<span class="string">"viewport"</span> content=<span class="string">"width=device-width, initial-scale=1.0"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;title&gt;</span><span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$title</span> ?? <span class="string">'Mon Application MVC'</span>; <span class="keyword">?&gt;</span><span class="keyword">&lt;/title&gt;</span>
+    <span class="keyword">&lt;link</span> href=<span class="string">"https://cdn.jsdelivr.net/npm/<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="adcfc2c2d9ded9dfccdded98839e839d">[email&#160;protected]</a>/dist/css/bootstrap.min.css"</span> rel=<span class="string">"stylesheet"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/head&gt;</span>
+<span class="keyword">&lt;body&gt;</span>
+    <span class="keyword">&lt;nav</span> class=<span class="string">"navbar navbar-expand-lg navbar-dark bg-primary"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;div</span> class=<span class="string">"container"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;a</span> class=<span class="string">"navbar-brand"</span> href=<span class="string">"index.php"</span><span class="keyword">&gt;</span>Mon App MVC<span class="keyword">&lt;/a&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;/nav&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"container mt-4"</span><span class="keyword">&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>📄 Footer commun</h4>
+                <p><strong>Fichier : views/layout/footer.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+    <span class="keyword">&lt;/div&gt;</span> <span class="comment">&lt;!-- Fermeture container --&gt;</span>
+    <span class="keyword">&lt;footer</span> class=<span class="string">"bg-light text-center py-3 mt-5"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;p&gt;</span>&amp;copy; <span class="keyword">&lt;?php</span> <span class="keyword">echo</span> date(<span class="string">'Y'</span>); <span class="keyword">?&gt;</span> - Mon Application MVC<span class="keyword">&lt;/p&gt;</span>
+    <span class="keyword">&lt;/footer&gt;</span>
+    <span class="keyword">&lt;script</span> src=<span class="string">"https://cdn.jsdelivr.net/npm/<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3a5855554e494e485b4a7a0f1409140a">[email&#160;protected]</a>/dist/js/bootstrap.bundle.min.js"</span><span class="keyword">&gt;&lt;/script&gt;</span>
+<span class="keyword">&lt;/body&gt;</span>
+<span class="keyword">&lt;/html&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>📄 Liste des utilisateurs</h4>
+                <p><strong>Fichier : views/users/list.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span> <span class="keyword">require_once</span> <span class="string">'views/layout/header.php'</span>; <span class="keyword">?&gt;</span>
+
+<span class="keyword">&lt;h1&gt;</span>Liste des Utilisateurs<span class="keyword">&lt;/h1&gt;</span>
+
+<span class="keyword">&lt;a</span> href=<span class="string">"index.php?action=create"</span> class=<span class="string">"btn btn-primary mb-3"</span><span class="keyword">&gt;</span>Nouvel Utilisateur<span class="keyword">&lt;/a&gt;</span>
+
+<span class="keyword">&lt;table</span> class=<span class="string">"table table-striped"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;thead&gt;</span>
+        <span class="keyword">&lt;tr&gt;</span>
+            <span class="keyword">&lt;th&gt;</span>ID<span class="keyword">&lt;/th&gt;</span>
+            <span class="keyword">&lt;th&gt;</span>Nom<span class="keyword">&lt;/th&gt;</span>
+            <span class="keyword">&lt;th&gt;</span>Email<span class="keyword">&lt;/th&gt;</span>
+            <span class="keyword">&lt;th&gt;</span>Date de création<span class="keyword">&lt;/th&gt;</span>
+            <span class="keyword">&lt;th&gt;</span>Actions<span class="keyword">&lt;/th&gt;</span>
+        <span class="keyword">&lt;/tr&gt;</span>
+    <span class="keyword">&lt;/thead&gt;</span>
+    <span class="keyword">&lt;tbody&gt;</span>
+        <span class="keyword">&lt;?php</span> <span class="keyword">while</span>(<span class="variable">$row</span> = <span class="variable">$users</span>->fetch()): <span class="keyword">?&gt;</span>
+        <span class="keyword">&lt;tr&gt;</span>
+            <span class="keyword">&lt;td&gt;&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'id'</span>]; <span class="keyword">?&gt;&lt;/td&gt;</span>
+            <span class="keyword">&lt;td&gt;&lt;?php</span> <span class="keyword">echo</span> htmlspecialchars(<span class="variable">$row</span>[<span class="string">'name'</span>]); <span class="keyword">?&gt;&lt;/td&gt;</span>
+            <span class="keyword">&lt;td&gt;&lt;?php</span> <span class="keyword">echo</span> htmlspecialchars(<span class="variable">$row</span>[<span class="string">'email'</span>]); <span class="keyword">?&gt;&lt;/td&gt;</span>
+            <span class="keyword">&lt;td&gt;&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'created_at'</span>]; <span class="keyword">?&gt;&lt;/td&gt;</span>
+            <span class="keyword">&lt;td&gt;</span>
+                <span class="keyword">&lt;a</span> href=<span class="string">"index.php?action=edit&amp;id=<span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'id'</span>]; <span class="keyword">?&gt;</span>"</span> 
+                   class=<span class="string">"btn btn-sm btn-warning"</span><span class="keyword">&gt;</span>Modifier<span class="keyword">&lt;/a&gt;</span>
+                <span class="keyword">&lt;a</span> href=<span class="string">"index.php?action=delete&amp;id=<span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'id'</span>]; <span class="keyword">?&gt;</span>"</span> 
+                   class=<span class="string">"btn btn-sm btn-danger"</span> 
+                   onclick=<span class="string">"return confirm('Êtes-vous sûr ?')"</span><span class="keyword">&gt;</span>Supprimer<span class="keyword">&lt;/a&gt;</span>
+            <span class="keyword">&lt;/td&gt;</span>
+        <span class="keyword">&lt;/tr&gt;</span>
+        <span class="keyword">&lt;?php</span> <span class="keyword">endwhile</span>; <span class="keyword">?&gt;</span>
+    <span class="keyword">&lt;/tbody&gt;</span>
+<span class="keyword">&lt;/table&gt;</span>
+
+<span class="keyword">&lt;?php</span> <span class="keyword">require_once</span> <span class="string">'views/layout/footer.php'</span>; <span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>📄 Formulaire de création</h4>
+                <p><strong>Fichier : views/users/create.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span> <span class="keyword">require_once</span> <span class="string">'views/layout/header.php'</span>; <span class="keyword">?&gt;</span>
+
+<span class="keyword">&lt;h1&gt;</span>Créer un Utilisateur<span class="keyword">&lt;/h1&gt;</span>
+
+<span class="keyword">&lt;form</span> method=<span class="string">"POST"</span> action=<span class="string">"index.php?action=store"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"mb-3"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;label</span> for=<span class="string">"name"</span> class=<span class="string">"form-label"</span><span class="keyword">&gt;</span>Nom<span class="keyword">&lt;/label&gt;</span>
+        <span class="keyword">&lt;input</span> type=<span class="string">"text"</span> class=<span class="string">"form-control"</span> id=<span class="string">"name"</span> name=<span class="string">"name"</span> required<span class="keyword">&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+    
+    <span class="keyword">&lt;div</span> class=<span class="string">"mb-3"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;label</span> for=<span class="string">"email"</span> class=<span class="string">"form-label"</span><span class="keyword">&gt;</span>Email<span class="keyword">&lt;/label&gt;</span>
+        <span class="keyword">&lt;input</span> type=<span class="string">"email"</span> class=<span class="string">"form-control"</span> id=<span class="string">"email"</span> name=<span class="string">"email"</span> required<span class="keyword">&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+    
+    <span class="keyword">&lt;button</span> type=<span class="string">"submit"</span> class=<span class="string">"btn btn-primary"</span><span class="keyword">&gt;</span>Créer<span class="keyword">&lt;/button&gt;</span>
+    <span class="keyword">&lt;a</span> href=<span class="string">"index.php"</span> class=<span class="string">"btn btn-secondary"</span><span class="keyword">&gt;</span>Annuler<span class="keyword">&lt;/a&gt;</span>
+<span class="keyword">&lt;/form&gt;</span>
+
+<span class="keyword">&lt;?php</span> <span class="keyword">require_once</span> <span class="string">'views/layout/footer.php'</span>; <span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 6: LE CONTROLLER ===== -->
+    <section id="controller" class="course-section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-random"></i> 6. Le Controller (Contrôleur)</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle text-primary"></i> Rôle du Controller</h4>
+                <p>
+                    Le Controller fait le lien entre le Model et la View. Il :
+                </p>
+                <ul style="line-height: 2;">
+                    <li>Reçoit les requêtes de l'utilisateur</li>
+                    <li>Traite la logique de contrôle</li>
+                    <li>Appelle les méthodes du Model</li>
+                    <li>Passe les données à la View</li>
+                    <li>Gère les redirections</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-code text-success"></i> Exemple de Controller</h4>
+                <p><strong>Fichier : controllers/UserController.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span>
+<span class="keyword">require_once</span> <span class="string">'models/UserModel.php'</span>;
+
+<span class="keyword">class</span> <span class="function">UserController</span> {
+    <span class="keyword">private</span> <span class="variable">$userModel</span>;
+
+    <span class="keyword">public function</span> <span class="function">__construct</span>() {
+        <span class="variable">$this</span>-><span class="variable">userModel</span> = <span class="keyword">new</span> <span class="function">UserModel</span>();
+    }
+
+    <span class="comment">// Afficher la liste des utilisateurs</span>
+    <span class="keyword">public function</span> <span class="function">index</span>() {
+        <span class="variable">$users</span> = <span class="variable">$this</span>-><span class="variable">userModel</span>->readAll();
+        <span class="variable">$title</span> = <span class="string">"Liste des utilisateurs"</span>;
+        <span class="keyword">require_once</span> <span class="string">'views/users/list.php'</span>;
+    }
+
+    <span class="comment">// Afficher le formulaire de création</span>
+    <span class="keyword">public function</span> <span class="function">create</span>() {
+        <span class="variable">$title</span> = <span class="string">"Créer un utilisateur"</span>;
+        <span class="keyword">require_once</span> <span class="string">'views/users/create.php'</span>;
+    }
+
+    <span class="comment">// Enregistrer un nouvel utilisateur</span>
+    <span class="keyword">public function</span> <span class="function">store</span>() {
+        <span class="keyword">if</span>(<span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>] === <span class="string">'POST'</span>) {
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">name</span> = <span class="variable">$_POST</span>[<span class="string">'name'</span>];
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">email</span> = <span class="variable">$_POST</span>[<span class="string">'email'</span>];
+
+            <span class="keyword">if</span>(<span class="variable">$this</span>-><span class="variable">userModel</span>->create()) {
+                header(<span class="string">'Location: index.php?message=created'</span>);
+                <span class="keyword">exit</span>();
+            } <span class="keyword">else</span> {
+                <span class="keyword">echo</span> <span class="string">"Erreur lors de la création"</span>;
+            }
+        }
+    }
+
+    <span class="comment">// Afficher le formulaire d'édition</span>
+    <span class="keyword">public function</span> <span class="function">edit</span>() {
+        <span class="keyword">if</span>(isset(<span class="variable">$_GET</span>[<span class="string">'id'</span>])) {
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">id</span> = <span class="variable">$_GET</span>[<span class="string">'id'</span>];
+            <span class="variable">$this</span>-><span class="variable">userModel</span>->readOne();
+            
+            <span class="variable">$user</span> = <span class="variable">$this</span>-><span class="variable">userModel</span>;
+            <span class="variable">$title</span> = <span class="string">"Modifier l'utilisateur"</span>;
+            <span class="keyword">require_once</span> <span class="string">'views/users/edit.php'</span>;
+        }
+    }
+
+    <span class="comment">// Mettre à jour un utilisateur</span>
+    <span class="keyword">public function</span> <span class="function">update</span>() {
+        <span class="keyword">if</span>(<span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>] === <span class="string">'POST'</span>) {
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">id</span> = <span class="variable">$_POST</span>[<span class="string">'id'</span>];
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">name</span> = <span class="variable">$_POST</span>[<span class="string">'name'</span>];
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">email</span> = <span class="variable">$_POST</span>[<span class="string">'email'</span>];
+
+            <span class="keyword">if</span>(<span class="variable">$this</span>-><span class="variable">userModel</span>->update()) {
+                header(<span class="string">'Location: index.php?message=updated'</span>);
+                <span class="keyword">exit</span>();
+            } <span class="keyword">else</span> {
+                <span class="keyword">echo</span> <span class="string">"Erreur lors de la mise à jour"</span>;
+            }
+        }
+    }
+
+    <span class="comment">// Supprimer un utilisateur</span>
+    <span class="keyword">public function</span> <span class="function">delete</span>() {
+        <span class="keyword">if</span>(isset(<span class="variable">$_GET</span>[<span class="string">'id'</span>])) {
+            <span class="variable">$this</span>-><span class="variable">userModel</span>-><span class="variable">id</span> = <span class="variable">$_GET</span>[<span class="string">'id'</span>];
+
+            <span class="keyword">if</span>(<span class="variable">$this</span>-><span class="variable">userModel</span>->delete()) {
+                header(<span class="string">'Location: index.php?message=deleted'</span>);
+                <span class="keyword">exit</span>();
+            } <span class="keyword">else</span> {
+                <span class="keyword">echo</span> <span class="string">"Erreur lors de la suppression"</span>;
+            }
+        }
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-lightbulb text-warning"></i> Bonnes pratiques</h4>
+                <ul style="line-height: 2;">
+                    <li>✅ Une action du controller = une méthode</li>
+                    <li>✅ Pas de code HTML dans le controller</li>
+                    <li>✅ Pas de requêtes SQL dans le controller</li>
+                    <li>✅ Utiliser des redirections après les actions de modification</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SECTION 6: LE CONTROLLER ===== -->
+
+    <!-- ===== SECTION 7: IMPLÉMENTATION COMPLÈTE ===== -->
+    <section id="implementation" class="course-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-code"></i> 7. Implémentation complète</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-rocket text-primary"></i> Point d'entrée : index.php</h4>
+                <p><strong>Fichier : public/index.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span>
+<span class="comment">// Point d'entrée de l'application</span>
+<span class="keyword">require_once</span> <span class="string">'../controllers/UserController.php'</span>;
+
+<span class="comment">// Créer une instance du controller</span>
+<span class="variable">$controller</span> = <span class="keyword">new</span> <span class="function">UserController</span>();
+
+<span class="comment">// Récupérer l'action demandée (par défaut: index)</span>
+<span class="variable">$action</span> = <span class="variable">$_GET</span>[<span class="string">'action'</span>] ?? <span class="string">'index'</span>;
+
+<span class="comment">// Router vers la bonne méthode</span>
+<span class="keyword">switch</span>(<span class="variable">$action</span>) {
+    <span class="keyword">case</span> <span class="string">'index'</span>:
+        <span class="variable">$controller</span>->index();
+        <span class="keyword">break</span>;
+    
+    <span class="keyword">case</span> <span class="string">'create'</span>:
+        <span class="variable">$controller</span>->create();
+        <span class="keyword">break</span>;
+    
+    <span class="keyword">case</span> <span class="string">'store'</span>:
+        <span class="variable">$controller</span>->store();
+        <span class="keyword">break</span>;
+    
+    <span class="keyword">case</span> <span class="string">'edit'</span>:
+        <span class="variable">$controller</span>->edit();
+        <span class="keyword">break</span>;
+    
+    <span class="keyword">case</span> <span class="string">'update'</span>:
+        <span class="variable">$controller</span>->update();
+        <span class="keyword">break</span>;
+    
+    <span class="keyword">case</span> <span class="string">'delete'</span>:
+        <span class="variable">$controller</span>->delete();
+        <span class="keyword">break</span>;
+    
+    <span class="keyword">default</span>:
+        <span class="variable">$controller</span>->index();
+        <span class="keyword">break</span>;
+}
+<span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-database text-info"></i> Script SQL de création de table</h4>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">CREATE TABLE</span> <span class="function">users</span> (
+    <span class="variable">id</span> <span class="keyword">INT</span>(<span class="number">11</span>) <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,
+    <span class="variable">name</span> <span class="keyword">VARCHAR</span>(<span class="number">100</span>) <span class="keyword">NOT NULL</span>,
+    <span class="variable">email</span> <span class="keyword">VARCHAR</span>(<span class="number">100</span>) <span class="keyword">NOT NULL UNIQUE</span>,
+    <span class="variable">created_at</span> <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>
+) <span class="keyword">ENGINE</span>=<span class="function">InnoDB</span> <span class="keyword">DEFAULT CHARSET</span>=<span class="string">utf8mb4</span>;</pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-link text-success"></i> URLs de l'application</h4>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>URL</th>
+                            <th>Méthode HTTP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Liste des utilisateurs</td>
+                            <td>index.php</td>
+                            <td>GET</td>
+                        </tr>
+                        <tr>
+                            <td>Formulaire création</td>
+                            <td>index.php?action=create</td>
+                            <td>GET</td>
+                        </tr>
+                        <tr>
+                            <td>Enregistrer utilisateur</td>
+                            <td>index.php?action=store</td>
+                            <td>POST</td>
+                        </tr>
+                        <tr>
+                            <td>Formulaire édition</td>
+                            <td>index.php?action=edit&id=1</td>
+                            <td>GET</td>
+                        </tr>
+                        <tr>
+                            <td>Mettre à jour</td>
+                            <td>index.php?action=update</td>
+                            <td>POST</td>
+                        </tr>
+                        <tr>
+                            <td>Supprimer</td>
+                            <td>index.php?action=delete&id=1</td>
+                            <td>GET</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SECTION 7: IMPLÉMENTATION COMPLÈTE ===== -->
+
+    <!-- ===== SECTION 8: ROUTING ===== -->
+    <section id="routing" class="course-section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-route"></i> 8. Système de routing avancé</h2>
+
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle text-primary"></i> Améliorer le routing</h4>
+                <p>Pour avoir des URLs plus propres, nous pouvons créer un routeur plus sophistiqué.</p>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-code text-success"></i> Classe Router</h4>
+                <p><strong>Fichier : core/Router.php</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span>
+<span class="keyword">class</span> <span class="function">Router</span> {
+    <span class="keyword">private</span> <span class="variable">$routes</span> = [];
+
+    <span class="comment">// Ajouter une route GET</span>
+    <span class="keyword">public function</span> <span class="function">get</span>(<span class="variable">$path</span>, <span class="variable">$callback</span>) {
+        <span class="variable">$this</span>-><span class="variable">routes</span>[<span class="string">'GET'</span>][<span class="variable">$path</span>] = <span class="variable">$callback</span>;
+    }
+
+    <span class="comment">// Ajouter une route POST</span>
+    <span class="keyword">public function</span> <span class="function">post</span>(<span class="variable">$path</span>, <span class="variable">$callback</span>) {
+        <span class="variable">$this</span>-><span class="variable">routes</span>[<span class="string">'POST'</span>][<span class="variable">$path</span>] = <span class="variable">$callback</span>;
+    }
+
+    <span class="comment">// Résoudre la route</span>
+    <span class="keyword">public function</span> <span class="function">resolve</span>() {
+        <span class="variable">$method</span> = <span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>];
+        <span class="variable">$uri</span> = <span class="variable">$_SERVER</span>[<span class="string">'REQUEST_URI'</span>];
+        
+        <span class="comment">// Nettoyer l'URI</span>
+        <span class="variable">$uri</span> = strtok(<span class="variable">$uri</span>, <span class="string">'?'</span>);
+        
+        <span class="comment">// Chercher la route correspondante</span>
+        <span class="keyword">if</span>(isset(<span class="variable">$this</span>-><span class="variable">routes</span>[<span class="variable">$method</span>][<span class="variable">$uri</span>])) {
+            <span class="variable">$callback</span> = <span class="variable">$this</span>-><span class="variable">routes</span>[<span class="variable">$method</span>][<span class="variable">$uri</span>];
+            call_user_func(<span class="variable">$callback</span>);
+        } <span class="keyword">else</span> {
+            http_response_code(<span class="number">404</span>);
+            <span class="keyword">echo</span> <span class="string">"Page non trouvée"</span>;
+        }
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-play text-warning"></i> Utilisation du router</h4>
+                <p><strong>Fichier : public/index.php (version améliorée)</strong></p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                    <pre>
+<span class="keyword">&lt;?php</span>
+<span class="keyword">require_once</span> <span class="string">'../core/Router.php'</span>;
+<span class="keyword">require_once</span> <span class="string">'../controllers/UserController.php'</span>;
+
+<span class="variable">$router</span> = <span class="keyword">new</span> <span class="function">Router</span>();
+<span class="variable">$userController</span> = <span class="keyword">new</span> <span class="function">UserController</span>();
+
+<span class="comment">// Définir les routes</span>
+<span class="variable">$router</span>->get(<span class="string">'/'</span>, [<span class="variable">$userController</span>, <span class="string">'index'</span>]);
+<span class="variable">$router</span>->get(<span class="string">'/users'</span>, [<span class="variable">$userController</span>, <span class="string">'index'</span>]);
+<span class="variable">$router</span>->get(<span class="string">'/users/create'</span>, [<span class="variable">$userController</span>, <span class="string">'create'</span>]);
+<span class="variable">$router</span>->post(<span class="string">'/users/store'</span>, [<span class="variable">$userController</span>, <span class="string">'store'</span>]);
+<span class="variable">$router</span>->get(<span class="string">'/users/edit'</span>, [<span class="variable">$userController</span>, <span class="string">'edit'</span>]);
+<span class="variable">$router</span>->post(<span class="string">'/users/update'</span>, [<span class="variable">$userController</span>, <span class="string">'update'</span>]);
+<span class="variable">$router</span>->get(<span class="string">'/users/delete'</span>, [<span class="variable">$userController</span>, <span class="string">'delete'</span>]);
+
+<span class="comment">// Résoudre la route</span>
+<span class="variable">$router</span>->resolve();
+<span class="keyword">?&gt;</span></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SECTION 8: ROUTING ===== -->
+
+    <!-- ===== SECTION 9: QUIZ ===== -->
+    <section id="quiz" class="course-section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> 9. Quiz d'évaluation</h2>
+
+            <div class="info-card text-center">
+                <h4><i class="fas fa-brain text-primary"></i> Testez vos connaissances !</h4>
+                <p>Ce quiz vous permet d'évaluer votre compréhension de l'architecture MVC en PHP PDO.</p>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="quiz-container" data-question="1">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 1</span>
+                    Que signifie l'acronyme MVC ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> Model-Variable-Controller
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> Model-View-Controller
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> Method-View-Class
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> Multiple-View-Control
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-container" data-question="2">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 2</span>
+                    Quel composant du MVC gère l'accès aux données ?
+                </p>
+                <div class="quiz-option" data-correct="true">
+                    <strong>A)</strong> Le Model
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>B)</strong> La View
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> Le Controller
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> Le Router
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="quiz-container" data-question="3">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 3</span>
+                    Quelle méthode PDO permet d'exécuter une requête préparée ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> run()
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> execute()
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> query()
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> fetch()
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="quiz-container" data-question="4">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 4</span>
+                    Dans quelle couche doit-on placer le code HTML ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> Model
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> View
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> Controller
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> Toutes les couches
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="quiz-container" data-question="5">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 5</span>
+                    Pourquoi utilise-t-on des requêtes préparées avec PDO ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> Pour améliorer les performances
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> Pour se protéger des injections SQL
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> Pour simplifier le code
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> Pour gérer les erreurs
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="quiz-container" data-question="6">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 6</span>
+                    Quel est le rôle principal du Controller ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> Afficher les données
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>B)</strong> Stocker les données
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>C)</strong> Faire le lien entre Model et View
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> Valider les formulaires
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="quiz-container" data-question="7">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 7</span>
+                    Quelle fonction PHP nettoie les données pour éviter les failles XSS ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> strip_tags()
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> htmlspecialchars()
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> mysqli_real_escape_string()
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> sanitize()
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="quiz-container" data-question="8">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 8</span>
+                    Dans une architecture MVC, où doit-on écrire une requête SQL ?
+                </p>
+                <div class="quiz-option" data-correct="true">
+                    <strong>A)</strong> Dans le Model uniquement
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>B)</strong> Dans le Controller
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> Dans la View
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> N'importe où
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="quiz-container" data-question="9">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 9</span>
+                    Quel avantage principal offre l'architecture MVC ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> Rend le code plus rapide
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> Sépare les responsabilités
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> Réduit la taille du code
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> Évite les bugs
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="quiz-container" data-question="10">
+                <p class="quiz-question">
+                    <span class="badge bg-primary">Question 10</span>
+                    Quelle méthode HTTP est généralement utilisée pour créer une ressource ?
+                </p>
+                <div class="quiz-option" data-correct="false">
+                    <strong>A)</strong> GET
+                </div>
+                <div class="quiz-option" data-correct="true">
+                    <strong>B)</strong> POST
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>C)</strong> PUT
+                </div>
+                <div class="quiz-option" data-correct="false">
+                    <strong>D)</strong> DELETE
+                </div>
+            </div>
+
+            <!-- Résultat et boutons -->
+            <div class="quiz-result" id="quiz-result"></div>
+
+            <div class="text-center mt-4">
+                <button id="submit-quiz" class="btn btn-custom">
+                    <i class="fas fa-check-circle"></i> Valider mes réponses
+                </button>
+                <button id="reset-quiz" class="btn btn-secondary-custom" style="display: none;">
+                    <i class="fas fa-redo"></i> Recommencer le quiz
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SECTION 9: QUIZ ===== -->
+
+    <!-- ===== SECTION 10: EXERCICES PRATIQUES ===== -->
+    <section id="exercices" class="course-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-dumbbell"></i> 10. Exercices pratiques</h2>
+
+            <div class="exercise-card">
+                <h4><i class="fas fa-tasks text-warning"></i> Exercice 1 : Création d'un Model "Product"</h4>
+                <p><strong>Objectif :</strong> Créer un modèle pour gérer des produits</p>
+                <p><strong>Instructions :</strong></p>
+                <ol>
+                    <li>Créer une table "products" avec les champs : id, name, price, description, created_at</li>
+                    <li>Créer le fichier ProductModel.php avec les méthodes CRUD</li>
+                    <li>Implémenter une méthode pour rechercher des produits par nom</li>
+                </ol>
+                <p><strong>Bonus :</strong> Ajouter une validation du prix (doit être positif)</p>
+            </div>
+
+            <div class="exercise-card">
+                <h4><i class="fas fa-tasks text-warning"></i> Exercice 2 : Controller et Views pour Products</h4>
+                <p><strong>Objectif :</strong> Créer un CRUD complet pour les produits</p>
+                <p><strong>Instructions :</strong></p>
+                <ol>
+                    <li>Créer ProductController.php avec toutes les actions CRUD</li>
+                    <li>Créer les vues : list.php, create.php, edit.php</li>
+                    <li>Ajouter un système de messages de succès/erreur</li>
+                    <li>Intégrer les routes dans index.php</li>
+                </ol>
+            </div>
+
+
+           <div class="exercise-card">
+                <h4><i class="fas fa-tasks text-warning"></i> Exercice 3 : Gestion des images de produits</h4>
+                <p><strong>Objectif :</strong> Ajouter un système complet d'upload et de gestion d'images pour les produits</p>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> <strong>Prérequis :</strong> 
+                    Avoir réalisé l'Exercice 2 (CRUD complet des produits fonctionnel)
+                </div>
+
+                <p><strong>Instructions :</strong></p>
+                <ol style="line-height: 2.2;">
+                    <li>
+                        <strong>📊 Base de données :</strong>
+                        <ul>
+                            <li>Ajouter une colonne "image" (VARCHAR 255) à la table products</li>
+                            <li>Cette colonne stockera le nom du fichier image uniquement</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>🛠️ Créer la classe ImageUpload.php :</strong>
+                        <ul>
+                            <li>Emplacement : <code>helpers/ImageUpload.php</code></li>
+                            <li>Constantes : MAX_FILE_SIZE (5 Mo), ALLOWED_EXTENSIONS, MAX_DIMENSIONS</li>
+                            <li>Méthodes : upload(), validate(), resize(), createThumbnail(), delete()</li>
+                            <li>Validation : type MIME, extension, taille, dimensions</li>
+                            <li>Traitement : redimensionnement auto (max 1200x1200), miniatures (300x300)</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>📁 Structure des dossiers :</strong>
+                        <ul>
+                            <li>Créer : <code>helpers/</code></li>
+                            <li>Créer : <code>public/uploads/products/</code> (chmod 755)</li>
+                            <li>Créer : <code>public/images/</code> (pour image par défaut)</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>🔄 Modifier ProductModel.php :</strong>
+                        <ul>
+                            <li>Ajouter une propriété private $imageUpload</li>
+                            <li>Modifier create() : gérer l'upload de l'image</li>
+                            <li>Modifier update() : gérer le remplacement de l'image</li>
+                            <li>Modifier delete() : supprimer l'image du serveur</li>
+                            <li>Ajouter deleteImage() : supprimer uniquement l'image</li>
+                            <li>Enrichir getStatistics() : ajouter with_image / without_image</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>🎮 Modifier ProductController.php :</strong>
+                        <ul>
+                            <li>Modifier store() : récupérer $_FILES['image']</li>
+                            <li>Modifier update() : récupérer $_FILES['image']</li>
+                            <li>Ajouter deleteImage() : nouvelle action</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>🎨 Modifier les vues :</strong>
+                        <ul>
+                            <li><strong>create.php :</strong> ajouter enctype="multipart/form-data", champ file, prévisualisation JS</li>
+                            <li><strong>edit.php :</strong> afficher image actuelle, bouton suppression, champ remplacement</li>
+                            <li><strong>list.php :</strong> afficher miniatures (80x80) dans une nouvelle colonne</li>
+                            <li><strong>view.php :</strong> afficher image principale (grande taille)</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>🎨 Ajouter les styles CSS :</strong>
+                        <ul>
+                            <li>.product-thumbnail (miniatures dans la liste)</li>
+                            <li>.product-main-image (image principale dans vue détaillée)</li>
+                            <li>.no-image-badge (badge "Aucune image")</li>
+                            <li>#imagePreview (zone de prévisualisation)</li>
+                            <li>Styles responsive (mobile, tablette, desktop)</li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <strong>🔧 Modifier index.php (point d'entrée) :</strong>
+                        <ul>
+                            <li>Ajouter : require_once 'helpers/ImageUpload.php';</li>
+                            <li>Ajouter l'action 'deleteImage' dans le switch</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>Sécurité :</strong>
+                    <ul class="mb-0">
+                        <li>✅ Vérifier le type MIME réel avec finfo_file()</li>
+                        <li>✅ Valider l'extension dans une whitelist</li>
+                        <li>✅ Limiter la taille du fichier (max 5 Mo)</li>
+                        <li>✅ Renommer automatiquement les fichiers (format: produit_ID_timestamp_random.ext)</li>
+                        <li>✅ Vérifier les dimensions avec getimagesize()</li>
+                        <li>✅ Stocker les images dans un dossier dédié isolé</li>
+                    </ul>
+                </div>
+
+                <p class="mt-3"><strong>📋 Fonctionnalités à implémenter :</strong></p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul style="line-height: 2;">
+                            <li>✅ Upload d'image lors de la création</li>
+                            <li>✅ Affichage miniature dans liste (80x80)</li>
+                            <li>✅ Affichage image principale en vue détaillée</li>
+                            <li>✅ Remplacement d'image lors de l'édition</li>
+                            <li>✅ Suppression image seule (sans supprimer produit)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul style="line-height: 2;">
+                            <li>✅ Suppression auto image avec produit</li>
+                            <li>✅ Redimensionnement automatique (1200x1200 max)</li>
+                            <li>✅ Création automatique miniatures (300x300)</li>
+                            <li>✅ Badge "Aucune image" si pas d'image</li>
+                            <li>✅ Prévisualisation JS avant upload</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="mt-3"><strong>🎯 Structure finale du projet :</strong></p>
+                <div class="code-block" style="background: #1e293b; padding: 1.5rem; border-radius: 8px; color: #e2e8f0;">
+                    <pre style="color: #e2e8f0; margin: 0;">
+mon-app-mvc/
+├── index.php                          <span style="color: #fbbf24;">← À MODIFIER</span>
+├── config/
+│   ├── Database.php
+│   └── FlashMessage.php
+├── <strong style="color: #10b981;">helpers/</strong>                          <span style="color: #10b981;">← NOUVEAU DOSSIER</span>
+│   └── <strong style="color: #10b981;">ImageUpload.php</strong>               <span style="color: #10b981;">← NOUVEAU FICHIER</span>
+├── models/
+│   └── ProductModel.php               <span style="color: #fbbf24;">← À MODIFIER</span>
+├── controllers/
+│   └── ProductController.php          <span style="color: #fbbf24;">← À MODIFIER</span>
+├── views/
+│   ├── layout/
+│   │   ├── header.php
+│   │   └── footer.php
+│   └── products/
+│       ├── list.php                   <span style="color: #fbbf24;">← À MODIFIER</span>
+│       ├── view.php                   <span style="color: #fbbf24;">← À MODIFIER</span>
+│       ├── create.php                 <span style="color: #fbbf24;">← À MODIFIER</span>
+│       ├── edit.php                   <span style="color: #fbbf24;">← À MODIFIER</span>
+│       └── statistics.php
+└── public/
+    ├── css/
+    │   └── styles.css                 <span style="color: #fbbf24;">← À MODIFIER (ajouter styles images)</span>
+    ├── js/
+    │   └── main.js
+    ├── <strong style="color: #10b981;">images/</strong>                      <span style="color: #10b981;">← NOUVEAU DOSSIER</span>
+    │   └── <strong style="color: #10b981;">no-image.png</strong>             <span style="color: #10b981;">← Image par défaut</span>
+    └── <strong style="color: #10b981;">uploads/</strong>                     <span style="color: #10b981;">← NOUVEAU DOSSIER</span>
+        └── <strong style="color: #10b981;">products/</strong>                <span style="color: #10b981;">← Images uploadées (chmod 755)</span>
+            ├── produit_1_..._....jpg
+            ├── produit_1_..._...._thumb.jpg
+            └── ...
+                    </pre>
+                </div>
+
+                <div class="alert alert-success mt-3">
+                    <i class="fas fa-check-circle"></i> <strong>Bonus :</strong>
+                    <ul class="mb-0" style="line-height: 2;">
+                        <li>🌟 Ajouter un effet zoom sur les miniatures au survol</li>
+                        <li>🌟 Implémenter un système de glisser-déposer pour l'upload</li>
+                        <li>🌟 Créer un fichier de test automatique (test.php)</li>
+                        <li>🌟 Ajouter la possibilité d'uploader plusieurs images</li>
+                        <li>🌟 Créer une galerie d'images pour chaque produit</li>
+                        <li>🌟 Ajouter un mode d'affichage en grille avec filtres</li>
+                    </ul>
+                </div>
+
+                <div class="mt-3 p-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; color: white;">
+                    <h5><i class="fas fa-graduation-cap"></i> Compétences développées :</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul style="line-height: 2;">
+                                <li>📁 Upload de fichiers ($_FILES)</li>
+                                <li>🔍 Validation avancée de fichiers</li>
+                                <li>🖼️ Manipulation d'images (GD Library)</li>
+                                <li>📏 Redimensionnement proportionnel</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul style="line-height: 2;">
+                                <li>✂️ Création de miniatures</li>
+                                <li>🗂️ Gestion fichiers serveur</li>
+                                <li>🔒 Sécurisation uploads</li>
+                                <li>✨ Prévisualisation JavaScript</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p style="font-size: 1.1rem; margin: 0;">
+                        <strong>⏱️ Temps estimé :</strong> 3-4 heures pour l'ensemble de l'exercice
+                    </p>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
+                        💡 <em>Conseil : Testez chaque fonctionnalité au fur et à mesure de votre progression</em>
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-card mt-4">
+                <h4><i class="fas fa-lightbulb text-success"></i> Conseils pour les exercices</h4>
+                <ul style="line-height: 2;">
+                    <li>Testez chaque fonctionnalité individuellement</li>
+                    <li>Utilisez var_dump() et die() pour déboguer</li>
+                    <li>Respectez les conventions de nommage</li>
+                    <li>Commentez votre code</li>
+                    <li>N'hésitez pas à consulter la documentation PHP et PDO</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SECTION 10: EXERCICES PRATIQUES ===== -->
+
+    
+
+    <!-- ===== SECTION 11: RESSOURCES ===== -->
+    <section id="ressources" class="course-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-book"></i> 11. Ressources et conseils</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <h4><i class="fas fa-link text-primary"></i> Ressources utiles</h4>
+                        <ul style="line-height: 2;">
+                            <li><a href="https://www.php.net/manual/fr/book.pdo.php" target="_blank">Documentation officielle PDO</a></li>
+                            <li><a href="https://getbootstrap.com/" target="_blank">Bootstrap 5 Documentation</a></li>
+                            <li><a href="https://www.phptherightway.com/" target="_blank">PHP The Right Way</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <h4><i class="fas fa-lightbulb text-warning"></i> Conseils pour aller plus loin</h4>
+                        <ul style="line-height: 2;">
+                            <li>Ajoutez un système d'authentification</li>
+                            <li>Implémentez un système de pagination</li>
+                            <li>Créez un autoloader pour les classes</li>
+                            <li>Utilisez Composer pour les dépendances</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card mt-4">
+                <h4 class="text-center"><i class="fas fa-trophy text-success"></i> Félicitations !</h4>
+                <p class="text-center" style="font-size: 1.1rem;">
+                    Vous avez maintenant toutes les bases pour créer des applications web professionnelles en utilisant l'architecture MVC avec PHP et PDO. <br> Continuez à pratiquer !
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+                <i class="fas fa-graduation-cap"></i> <strong>Formation MVC PHP PDO - Concepteur designer UI/UX option jeux vidéos</strong>
+            </p>
+            <p style="margin-bottom: 0;">
+                📚 Support de cours pour 1 journée complètes de formation | 
+                <i class="fas fa-calendar-alt"></i> 2025 |
+                <i class="fas fa-code"></i> MODE 83
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bouton Scroll to Top -->
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Bouton pour revenir en haut de la page" title="Retour haut de page">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personnalisé -->
+    <script>
+        // ===== FONCTION DE COPIE DU CODE =====
+        function copyCode(button) {
+            // Récupérer le bloc de code parent
+            const codeBlock = button.parentElement;
+            const preElement = codeBlock.querySelector('pre');
+            
+            // Récupérer le texte (en enlevant les balles HTML)
+            const code = preElement.textContent || preElement.innerText;
+            
+            // Copier dans le presse-papiers
+            navigator.clipboard.writeText(code).then(() => {
+                // Changer le texte du bouton
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copié !';
+                button.classList.add('copied');
+                
+                // Remettre le texte original après 2 secondes
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erreur lors de la copie:', err);
+                alert('Erreur lors de la copie du code');
+            });
+        }
+
+        // ===== GESTION DU QUIZ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const submitBtn = document.getElementById('submit-quiz');
+            const resetBtn = document.getElementById('reset-quiz');
+            const quizResult = document.getElementById('quiz-result');
+            
+            let selectedAnswers = {};
+
+            // Gestion de la sélection des réponses
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const container = this.closest('.quiz-container');
+                    const questionNum = container.dataset.question;
+                    
+                    // Désélectionner les autres options
+                    container.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                        opt.style.background = '';
+                        opt.style.borderColor = '';
+                    });
+                    
+                    // Sélectionner cette option
+                    this.classList.add('selected');
+                    this.style.background = '#e0e7ff';
+                    this.style.borderColor = 'var(--primary-color)';
+                    
+                    selectedAnswers[questionNum] = this.dataset.correct === 'true';
+                });
+            });
+
+            // Validation du quiz
+            submitBtn.addEventListener('click', function() {
+                if (Object.keys(selectedAnswers).length < 10) {
+                    alert('Veuillez répondre à toutes les questions avant de valider !');
+                    return;
+                }
+
+                let score = 0;
+                
+                quizOptions.forEach(option => {
+                    const container = option.closest('.quiz-container');
+                    const isCorrect = option.dataset.correct === 'true';
+                    
+                    if (option.classList.contains('selected')) {
+                        if (isCorrect) {
+                            option.classList.add('correct');
+                            score++;
+                        } else {
+                            option.classList.add('incorrect');
+                        }
+                    } else if (isCorrect) {
+                        option.style.background = '#d1fae5';
+                        option.style.borderColor = 'var(--success-color)';
+                    }
+                });
+
+                // Afficher le résultat
+                const percentage = (score / 10) * 100;
+                let message = '';
+                let bgColor = '';
+
+                if (percentage >= 80) {
+                    message = `🎉 Excellent ! <br>Vous avez obtenu ${score}/10 (${percentage}%). <br>Vous maîtrisez parfaitement le MVC en PHP PDO !`;
+                    bgColor = 'var(--success-color)';
+                } else if (percentage >= 60) {
+                    message = `👍 Bien ! <br>Vous avez obtenu ${score}/10 (${percentage}%). <br>Continuez vos efforts !`;
+                    bgColor = 'var(--warning-color)';
+                } else {
+                    message = `📚 Vous avez obtenu ${score}/10 (${percentage}%). <br>Relisez le cours et réessayez !`;
+                    bgColor = 'var(--danger-color)';
+                }
+
+                quizResult.innerHTML = message;
+                quizResult.style.background = bgColor;
+                quizResult.style.color = 'white';
+                quizResult.style.display = 'block';
+
+                submitBtn.style.display = 'none';
+                resetBtn.style.display = 'inline-block';
+
+                quizOptions.forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+
+                quizResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // Réinitialiser le quiz
+            resetBtn.addEventListener('click', function() {
+                selectedAnswers = {};
+                
+                quizOptions.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                    option.style.background = '';
+                    option.style.borderColor = '';
+                    option.style.pointerEvents = 'auto';
+                });
+
+                quizResult.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+                resetBtn.style.display = 'none';
+
+                document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ===== BOUTON SCROLL TO TOP =====
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===== SMOOTH SCROLL POUR LES LIENS DU MENU =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== ANIMATION AU SCROLL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.info-card, .exercise-card, .quiz-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
